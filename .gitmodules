@@ -1,0 +1,4 @@
+[submodule "Helix"]
+	path = Helix
+	url = https://github.com/edirent/Helix.git
+	ignore = untracked
