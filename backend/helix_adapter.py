@@ -175,6 +175,7 @@ def run_helix_backtest(request: HelixBacktestRequest) -> dict[str, Any]:
         "metrics": normalize_metrics(metrics_raw, request.initialCapital),
         "chartData": chart_data,
         "run": {
+            "engine": "helix",
             "runId": run_id,
             "mode": request.mode,
             "replay": relative_to_helix(replay_path),

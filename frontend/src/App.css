@@ -145,6 +145,16 @@ header p {
   margin-bottom: 16px;
 }
 
+.engine-section {
+  grid-column: 1 / -1;
+}
+
+.engine-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
 .tab {
   min-height: 36px;
   border: 1px solid var(--border-color);
@@ -159,6 +169,51 @@ header p {
   border-color: var(--accent-color);
   color: var(--accent-color);
   background: #20170b;
+}
+
+.tab.poly-active {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  background: #0c1624;
+}
+
+.market-load-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.market-summary {
+  margin-top: 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--panel-strong);
+  padding: 12px;
+}
+
+.market-summary strong {
+  display: block;
+  font-size: 13px;
+  line-height: 1.4;
+  color: #e5e7eb;
+}
+
+.tiny-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tiny-stats span {
+  border: 1px solid #30363d;
+  border-radius: 999px;
+  color: var(--muted-color);
+  background: #151515;
+  padding: 5px 8px;
+  font-size: 11px;
 }
 
 .checkbox-row {
@@ -312,7 +367,9 @@ header p {
   .dashboard-grid,
   .control-grid,
   .artifact-grid,
-  .action-row {
+  .action-row,
+  .engine-tabs,
+  .market-load-row {
     grid-template-columns: 1fr;
   }
 

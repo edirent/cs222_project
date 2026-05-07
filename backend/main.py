@@ -11,6 +11,13 @@ try:
         render_report,
         run_helix_backtest,
     )
+    from .polymarket_backtest import (
+        PolymarketBacktestRequest,
+        get_market_payload,
+        get_polymarket_payload,
+        render_polymarket_report,
+        run_polymarket_backtest,
+    )
 except ImportError:
     import data_analysis as analyze
     import data_fetcher as fetcher
@@ -19,6 +26,13 @@ except ImportError:
         get_alpha_payload,
         render_report,
         run_helix_backtest,
+    )
+    from polymarket_backtest import (
+        PolymarketBacktestRequest,
+        get_market_payload,
+        get_polymarket_payload,
+        render_polymarket_report,
+        run_polymarket_backtest,
     )
 
 app = FastAPI()
@@ -50,6 +64,26 @@ def run_backtest(request: HelixBacktestRequest):
 @app.get("/api/report", response_class=HTMLResponse)
 def get_report(run_id: str | None = None):
     return render_report(run_id)
+
+
+@app.get("/api/polymarket/alpha")
+def get_polymarket_alpha():
+    return get_polymarket_payload()
+
+
+@app.get("/api/polymarket/market/{market_slug}")
+def get_polymarket_market(market_slug: str):
+    return get_market_payload(market_slug)
+
+
+@app.post("/api/polymarket/backtest")
+def run_polymarket_naive_backtest(request: PolymarketBacktestRequest):
+    return run_polymarket_backtest(request)
+
+
+@app.get("/api/polymarket/report", response_class=HTMLResponse)
+def get_polymarket_report(run_id: str | None = None):
+    return render_polymarket_report(run_id)
 
 
 @app.get("/polymarket/{event}")
